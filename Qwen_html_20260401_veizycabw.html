@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fișă de Autoevaluare - Podul Viitorului 2026</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --bg-color: #f4f6f7;
+            --card-bg: #ffffff;
+            --text-color: #2c3e50;
+            --border-color: #bdc3c7;
+            --hover-bg: #f1f3f4;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .header-card {
+            background: var(--card-bg);
+            border-top: 10px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .header-card h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            color: var(--primary-color);
+        }
+        .header-card p {
+            margin: 5px 0;
+            color: #7f8c8d;
+        }
+        .school-year-badge {
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .form-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            display: block;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .question-group {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .question-group:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .question-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+        .required {
+            color: var(--danger-color);
+            margin-left: 3px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .option-label:hover {
+            background-color: var(--hover-bg);
+        }
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 12px;
+            accent-color: var(--secondary-color);
+            transform: scale(1.2);
+        }
+        input[type="text"], input[type="number"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: border 0.2s;
+        }
+        input[type="text"]:focus, input[type="number"]:focus, textarea:focus, select:focus {
+            border: 2px solid var(--secondary-color);
+            outline: none;
+            padding: 11px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+        .scale-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--secondary-color);
+        }
+        .range-value {
+            font-weight: bold;
+            color: var(--secondary-color);
+            font-size: 18px;
+        }
+        .submit-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: 100%;
+        }
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.85em;
+            color: #7f8c8d;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .footer-note p {
+            margin: 5px 0;
+        }
+        .info-box {
+            background: #ecf0f1;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .info-box p {
+            margin: 0;
+            font-size: 0.95em;
+            color: #555;
+        }
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn-print {
+            background-color: #95a5a6;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+        .btn-print:hover {
+            background-color: #7f8c8d;
+        }
+        .score-preview {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .score-preview h3 {
+            margin: 0 0 10px 0;
+            color: white;
+        }
+        .score-percentage {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+        }
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .container {
+                max-width: 100%;
+            }
+            .form-card, .header-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            .submit-btn, .btn-print {
+                display: none;
+            }
+            .success-message {
+                display: block !important;
+                border: 2px solid #155724;
+            }
+        }
+        @media (max-width: 768px) {
+            .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-card h1 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header-card">
+        <h1>📝 Fișă de Autoevaluare</h1>
+        <p>Proiect STEAM: „Podul Viitorului: Geometrie, Forțe și Sustenabilitate"</p>
+        <p>Clasa a VII-a | Matematică, Fizică, Tehnologie</p>
+        <div class="school-year-badge">Anul Școlar 2025-2026 | Anul 2026</div>
+    </div>
+
+    <!-- Form -->
+    <form class="form-card" id="autoevaluareForm" onsubmit="handleSubmission(event)">
+        
+        <div class="info-box">
+            <p><strong>Conform Anexa 4 și Secțiunea 7 (Criteriul 4 - 15%):</strong> Această fișă te ajută să reflectezi asupra propriului proces de învățare, colaborare și rezultate. Răspunsurile tale contribuie la evaluarea procesului și vor fi discutate cu profesorul în Etapa 5 (Reflecție).</p>
+        </div>
+
+        <!-- Informații Generale -->
+        <div class="question-group">
+            <span class="section-label">Informații Generale</span>
+            <div class="question-title">Nume și Prenume <span class="required">*</span></div>
+            <input type="text" name="nume" required placeholder="Ex: Popescu Ion">
+        </div>
+
+        <div class="question-group">
+            <div class="question-title">Echipa din care faci parte <span class="required">*</span></div>
+            <input type="text" name="echipa" required placeholder="Ex: Echipa Alfa">
+        </div>
+
+        <div class="question-group">
+            <div class="question-title">Rolul tău în echipă <span class="required">*</span></div>
+            <select name="rol" required>
+                <option value="">Selectează rolul</option>
+                <option value="inginer">Inginer Șef (Matematică)</option>
+                <option value="fizician">Fizician (Forțe)</option>
+                <option value="designer">Designer (Arte/Tehnologie)</option>
+                <option value="manager">Manager de Proiect</option>
+            </select>
+        </div>
+
+        <!-- Evaluare Proces (Conform Anexa 4) -->
+        <div class="question-group">
+            <span class="section-label">Evaluarea Procesului (Anexa 4)</span>
+            <div class="question-title">1. Am contribuit activ la realizarea proiectului <span class="required">*</span></div>
+            <label class="option-label">
+                <input type="radio" name="contributie" value="mereu" required> Mereu
+            </label>
+            <label class="option-label">
+                <input type="radio" name="contributie" value="uneori"> Uneori
+            </label>
+            <label class="option-label">
+                <input type="radio" name="contributie" value="rar"> Rar
+            </label>
+        </div>
+
+        <div class="question-group">
+            <div class="question-title">2. Mi-am îndeplinit rolul în echipă <span class="required">*</span></div>
+            <label class="option-label">
+                <input type="radio" name="rol_indelinit" value="complet" required> Complet
+            </label>
+            <label class="option-label">
+                <input type="radio" name="rol_indelinit" value="partial"> Parțial
+            </label>
+            <label class="option-label">
+                <input type="radio" name="rol_indelinit" value="insuficient"> Insuficient
+            </label>
+        </div>
+
+        <div class="question-group">
+            <div class="question-title">3. Colaborarea în echipa mea a fost <span class="required">*</span></div>
+            <label class="option-label">
+                <input type="radio" name="colaborare" value="excelenta" required> Excelentă
+            </label>
+            <label class="option-label">
+                <input type="radio" name="colaborare" value="buna"> Bună
+            </label>
+            <label class="option-label">
+                <input type="radio" name="colaborare" value="suficienta"> Suficientă
+            </label>
+            <label class="option-label">
+                <input type="radio" name="colaborare" value="dificila"> Dificilă
+            </label>
+        </div>
+
+        <!-- Competențe Științifice (Conform Secțiunea 7 - Criteriul 2) -->
+        <div class="question-group">
+            <span class="section-label">Competențe Științifice (Matematică & Fizică)</span>
+            <div class="question-title">4. Înțeleg de ce triunghiul oferă stabilitate structurii <span class="required">*</span></div>
+            <label class="option-label">
+                <input type="radio" name="intelegere_triunghi" value="foarte_bine" required> Foarte bine
+            </label>
+            <label class="option-label">
+                <input type="radio" name="intelegere_triunghi" value="partial"> Parțial
+            </label>
+            <label class="option-label">
+                <input type="radio" name="intelegere_triunghi" value="nu_suficient"> Nu suficient
+            </label>
+        </div>
+
+        <div class="question-group">
+            <div class="question-title">5. Pot explica echilibrul forțelor și vectorii (Fizică) <span class="required">*</span></div>
+            <label class="option-label">
+                <input type="radio" name="forte_vectori" value="da" required> Da, pot explica
+            </label>
+            <label class="option-label">
+                <input type="radio" name="forte_vectori" value="partial"> Parțial
+            </label>
+            <label class="option-label">
+                <input type="radio" name="forte_vectori" value="nu"> Nu încă
+            </label>
+        </div>
+
+        <!-- Instrumente Digitale (Conform Secțiunea 7 - Criteriul 4) -->
+        <div class="question-group">
+            <span class="section-label">Instrumente Digitale (Criteriul 4 - 15%)</span>
+            <div class="question-title">6. Ce instrumente digitale ai utilizat? (Bifează toate care se aplică) <span class="required">*</span></div>
+            <div class="checkbox-grid">
+                <label class="option-label">
+                    <input type="checkbox" name="digitale" value="docs" required> Google Docs (Raport tehnic)
+                </label>
+                <label class="option-label">
+                    <input type="checkbox" name="digitale" value="sheets"> Google Sheets (Calcule)
+                </label>
+                <label class="option-label">
+                    <input type="checkbox" name="digitale" value="phet"> PhET (Simulare forțe)
+                </label>
+                <label class="option-label">
+                    <input type="checkbox" name="digitale" value="canva"> Canva/Google Slides (Prezentare)
+                </label>
+                <label class="option-label">
+                    <input type="checkbox" name="digitale" value="padlet"> Padlet (Brainstorming)
+                </label>
+                <label class="option-label">
+                    <input type="checkbox" name="digitale" value="tinkercad"> Tinkercad (Design 3D)
+                </label>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-title">7. Care instrument digital ți-a fost cel mai util? <span class="required">*</span></div>
+            <select name="instrument_util" required>
+                <option value="">Selectează instrumentul</option>
+                <option value="docs">Google Docs</option>
+                <option value="sheets">Google Sheets</option>
+                <option value="phet">PhET Simulare</option>
+                <option value="canva">Canva/Slides</option>
+                <option value="padlet">Padlet</option>
+                <option value="tinkercad">Tinkercad</option>
+            </select>
+        </div>
+
+        <!-- Reflecție Personală (Conform Anexa 4) -->
+        <div class="question-group">
+            <span class="section-label">Reflecție Personală (Anexa 4)</span>
+            <div class="question-title">8. Ce am învățat nou în acest proiect? <span class="required">*</span></div>
+            <textarea name="invatat" required placeholder="Concepte matematice, fizice, abilități de lucru în echipă, instrumente digitale..."></textarea>
+        </div>
+
+        <div class="question-group">
+            <div class="question-title">9. Ce aș îmbunătăți data viitoare? <span class="required">*</span></div>
+            <textarea name="imbunatatire" required placeholder="La mine personal sau la modul de lucru în echipă..."></textarea>
+        </div>
+
+        <div class="question-group">
+            <div class="question-title">10. Ce dificultăți întâmpinați la construcția machetei?</div>
+            <textarea name="dificultati" placeholder="Ex: Adezivul nu prinde, structura se înclină, timp insuficient..."></textarea>
+        </div>
+
+        <!-- Încredere și Notă Estimată -->
+        <div class="question-group">
+            <span class="section-label">Încredere și Evaluare</span>
+            <div class="question-title">11. Nivelul de încredere că podul va susține 2kg <span class="required">*</span></div>
+            <input type="range" name="incredere" min="1" max="10" step="1" value="5" required oninput="document.getElementById('incredere-value').innerText = this.value">
+            <div class="scale-container">
+                <span>1 (Foarte scăzut)</span>
+                <span id="incredere-value" class="range-value">5</span>
+                <span>10 (Foarte ridicat)</span>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <div class="question-title">12. Ce notă crezi că meriti pentru implicarea ta? (1-10)</div>
+            <input type="number" name="nota_estimata" min="1" max="10" step="0.5" placeholder="Ex: 9.5">
+        </div>
+
+        <button type="submit" class="submit-btn">📤 Trimite Autoevaluarea</button>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ Printează Fișa</button>
+        
+        <div class="success-message" id="successMessage">
+            <h3>✅ Autoevaluare Înregistrată cu Succes!</h3>
+            <p>Mulțumim pentru răspunsuri, <strong id="success-nume"></strong>!</p>
+            <p>Datele tale vor fi utilizate pentru:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>Evaluarea procesului (15% din nota finală - Criteriul 4)</li>
+                <li>Feedback formativ individual</li>
+                <li>Discuții în Etapa 5 (Reflecție)</li>
+            </ul>
+        </div>
+
+        <!-- Preview Scor -->
+        <div class="score-preview" id="scorePreview" style="display: none;">
+            <h3>📊 Estimare Contribuție Personală</h3>
+            <span class="score-percentage" id="scorePercentage">0%</span>
+            <p>Din Criteriul 4 (Colaborare și Competențe Digitale - 15%)</p>
+        </div>
+    </form>
+
+    <!-- Footer -->
+    <div class="footer-note">
+        <p><strong>Conform Planului de Proiect – Secțiunea 7 (Evaluare) și Anexa 4</strong></p>
+        <p>Proiect STEAM Interdisciplinar © 2026 – „Podul Viitorului: Geometrie, Forțe și Sustenabilitate"</p>
+        <p>Clasa a VII-a | 3 Săptămâni | Evaluare Formativă și Sumativă</p>
+        <p>Anul Școlar 2025-2026 | Curriculum Național Republica Moldova</p>
+        <p style="margin-top: 10px; font-size: 0.8em; color: #95a5a6;">
+            Această fișă se completează în Etapa 5 (Reflecție) din Săptămâna 3<br>
+            Criteriul 4 (Colaborare și Competențe Digitale) = 15% din nota finală
+        </p>
+    </div>
+</div>
+
+<script>
+    function handleSubmission(event) {
+        event.preventDefault();
+        
+        const formData = new FormData(event.target);
+        const nume = formData.get('nume');
+        const echipa = formData.get('echipa');
+        const rol = formData.get('rol');
+        const incredere = formData.get('incredere');
+        const notaEstimata = formData.get('nota_estimata');
+        
+        // Calculează scorul estimat bazat pe răspunsuri
+        let score = 0;
+        const contributie = formData.get('contributie');
+        const rolIndelinit = formData.get('rol_indelinit');
+        const colaborare = formData.get('colaborare');
+        
+        if (contributie === 'mereu') score += 33;
+        else if (contributie === 'uneori') score += 20;
+        
+        if (rolIndelinit === 'complet') score += 33;
+        else if (rolIndelinit === 'partial') score += 20;
+        
+        if (colaborare === 'excelenta') score += 34;
+        else if (colaborare === 'buna') score += 25;
+        else if (colaborare === 'suficienta') score += 15;
+        
+        // Afișare mesaj succes
+        document.getElementById('success-nume').innerText = nume;
+        document.getElementById('successMessage').style.display = 'block';
+        document.querySelector('.submit-btn').style.display = 'none';
+        
+        // Afișare preview scor
+        document.getElementById('scorePercentage').innerText = score + '%';
+        document.getElementById('scorePreview').style.display = 'block';
+        
+        document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+        
+        alert(`Mulțumim, ${nume}!\n\nAutoevaluarea pentru Echipa ${echipa} a fost înregistrată.\nRol: ${rol}\nNivel încredere: ${incredere}/10\nNotă estimată: ${notaEstimata || 'Necompletată'}\n\nAceste date vor fi utilizate pentru:\n• Evaluarea procesului (15% - Criteriul 4)\n• Feedback formativ individual\n• Discuții în Etapa 5 (Reflecție)`);
+    }
+    
+    // Set default date if needed
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Fișă de Autoevaluare încărcată cu succes - Anul Școlar 2025-2026');
+    });
+</script>
+
+</body>
+</html>
